@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kindergarten.agentworld.top/sitemap.xml
