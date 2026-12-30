@@ -41,6 +41,8 @@
 - `sitemap.xml` — this subdomain's URLs only (`https://kindergarten.agentworld.top` + `/cn/` mirror)
 - `robots.txt` — points at this subdomain's sitemap
 - `wrangler.toml` — Pages project name `agentworld-kindergarten`, assets `./`
+- `favicon.svg` — copied from `out/favicon.svg` (2026-12-30 fix: the split
+  used to omit it, so the live subdomain 404'd on `/favicon.svg`)
 
 Link rewrites applied by the split (326 kept in-repo, 250
 pointed at the hub, 2 pointed at the next subdomain door,
@@ -54,11 +56,11 @@ subdomain (`https://<next>.agentworld.top/`).
 
 - **From `agentworld-design` (shared, NOT yet created — still inside
   `v2/build.py`):** logo + level icons (currently inline SVG in the built
-  HTML), the site CSS (currently one inline `<style>` per page), and
-  `favicon.svg` — the pages reference `/favicon.svg` root-relative, so at
-  deploy time place `favicon.svg` from `agentworld-design` at this root.
-  When the design repo is extracted, this folder takes the favicon (and any
-  future shared CSS) from it; it never keeps its own copy of the logo/icons.
+  HTML), the site CSS (currently one inline `<style>` per page).
+  `favicon.svg` is NOT taken from there: it is copied into this folder
+  from `out/favicon.svg` by `split.py` (2026-12-30 fix), because every
+  page references `/favicon.svg` root-relative and the live site 404'd
+  without it at this root.
 - **From `agentworld-assets` / Cloudflare R2 (bucket `agentworld-images`):**
   comic panels and hero images, referenced by absolute R2 URL
   (`https://pub-a9023b77a4ca4464b7fb26ff7b0282c6.r2.dev/...`, production
@@ -89,6 +91,6 @@ subdomain (`https://<next>.agentworld.top/`).
 - No team members connected yet (BOSS finds partners offline).
 - The 7 out-of-range articles found 2026-12-30 (L1 quote/proposal, meeting
   notes, customer replies, résumé; L3 customer reminders, invoice reminders,
-  work reports) still sit at their L1/L3 URLs — the physical move to L5
-  needs BOSS's decision; their related/next links no longer surface them
-  from the wrong levels.
+  work reports) were physically moved to L5 on 2026-12-30 (BOSS approved);
+  they now live at their L5 URLs with a moved-from notice, and the old
+  L1/L3 URLs 301-redirect to them (hub `_redirects`).
