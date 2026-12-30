@@ -44,7 +44,7 @@
 - `favicon.svg` — copied from `out/favicon.svg` (2026-12-30 fix: the split
   used to omit it, so the live subdomain 404'd on `/favicon.svg`)
 
-Link rewrites applied by the split (326 kept in-repo, 250
+Link rewrites applied by the split (326 kept in-repo, 394
 pointed at the hub, 2 pointed at the next subdomain door,
 112 canonical/hreflang URLs moved to this subdomain):
 own-level links stay relative inside this folder; every other level,
